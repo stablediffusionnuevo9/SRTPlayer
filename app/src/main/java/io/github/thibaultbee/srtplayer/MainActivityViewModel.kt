@@ -20,6 +20,7 @@ import androidx.annotation.OptIn
 import androidx.lifecycle.AndroidViewModel
 import androidx.media3.common.MediaItem
 import androidx.media3.common.util.UnstableApi
+import androidx.media3.exoplayer.DefaultRenderersFactory
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.source.MediaSource
 import androidx.media3.exoplayer.source.ProgressiveMediaSource
@@ -27,7 +28,13 @@ import io.github.thibaultbee.srtplayer.player.SrtDataSourceFactory
 import io.github.thibaultbee.srtplayer.player.TsOnlyExtractorFactory
 
 class MainActivityViewModel(application: Application) : AndroidViewModel(application) {
-    val player = ExoPlayer.Builder(getApplication()).build()
+    val player = ExoPlayer.Builder(getApplication())
+        .setRenderersFactory(
+            DefaultRenderersFactory(getApplication())
+                .setExtensionRendererMode(DefaultRenderersFactory.EXTENSION_RENDERER_MODE_ON)
+                .setEnableDecoderFallback(true)
+        )
+        .build()
 
     @OptIn(UnstableApi::class)
     fun setMediaItem(url: String, passphrase: String) {
